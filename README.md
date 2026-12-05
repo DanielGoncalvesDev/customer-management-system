@@ -1,2 +1,2 @@
-Página destinada a registro de clientes ou usuários
-Feito em 2023
+Page intended for client or user registration
+Created in 2023
