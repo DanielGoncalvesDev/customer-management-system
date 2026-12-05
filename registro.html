@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Registro de Clientes</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="h1-text">
+    <h1>Registro de Clientes</h1>
+</div>
+    <form>
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefone">Telefone:</label>
+      <input type="tel" id="telefone" name="telefone" required>
+
+      <input type="submit" value="Registrar">
+      
+    </form>
+
+    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      $(document).ready(function() {
+        $('form').submit(function(event) {
+          event.preventDefault();
+          var nome = $('#nome').val();
+          var email = $('#email').val();
+          var telefone = $('#telefone').val();
+
+          var cliente = {
+            nome: nome,
+            email: email,
+            telefone: telefone
+          };
+
+          var clienteJSON = JSON.stringify(cliente);
+
+          $.ajax({
+            url: 'processar_registro.php',
+            type: 'POST',
+            data: clienteJSON,
+            contentType: 'application/json',
+            success: function(response) {
+              // Exibe uma mensagem de sucesso usando SweetAlert2
+              Swal.fire({
+                icon: 'success',
+                title: 'Registro bem-sucedido!',
+                text: 'O cliente foi registrado com sucesso.',
+                confirmButtonText: 'OK'
+              });
+              // Limpa os campos do formulário
+              $('form')[0].reset();
+            },
+            error: function(xhr, status, error) {
+              Swal.fire({
+                icon: 'error',
+                title: 'Erro no registro',
+                text: 'Ocorreu um erro ao registrar o cliente. Por favor, tente novamente.',
+                confirmButtonText: 'OK'
+              });
+            }
+          });
+        });
+      });
+    </script>
+</body>
+</html>
